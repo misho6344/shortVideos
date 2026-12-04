@@ -19,20 +19,22 @@ if not defined PY (
 )
 
 REM ---- 2. Install dependencies once --------------------------------
-%PY% -c "import PySide6, requests" >nul 2>nul
+REM აქ დავამატეთ yt_dlp შემოწმებაში
+%PY% -c "import PySide6, requests, yt_dlp" >nul 2>nul
 if errorlevel 1 (
     echo.
-    echo First run - installing dependencies...
+    echo First run or missing dependencies - installing...
     echo This happens only once.
     echo.
-    %PY% -m pip install --quiet --disable-pip-version-check PySide6 requests
+    REM აქაც დავამატეთ yt-dlp ინსტალაციაში
+    %PY% -m pip install --quiet --disable-pip-version-check PySide6 requests yt-dlp
     if errorlevel 1 (
         echo.
         echo Install failed. Trying without --quiet...
-        %PY% -m pip install PySide6 requests
+        %PY% -m pip install PySide6 requests yt-dlp
         if errorlevel 1 (
             echo.
-            echo Could not install PySide6/requests. Check your internet.
+            echo Could not install dependencies. Check your internet.
             pause
             exit /b 1
         )
@@ -42,8 +44,8 @@ if errorlevel 1 (
 REM ---- 3. Launch GUI silently --------------------------------------
 where pyw >nul 2>nul
 if not errorlevel 1 (
-    start "" pyw -3 "%~dp0movie_trailer_fast.py"
+    start "" pyw -3 "%~dp0movie_trailer_generator.py"
 ) else (
-    start "" %PY% "%~dp0movie_trailer_fast.py"
+    start "" %PY% "%~dp0movie_trailer_generator.py"
 )
 exit /b 0
